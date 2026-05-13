@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TownBuilder — Design System v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    /* ——— Color tokens ——— */
+    /* Base: deep midnight blue, slightly cool */
+    --ink-900: #0c1422;          /* near-black, page bg */
+    --ink-800: #14213a;          /* card / panel bg */
+    --ink-700: #1d2c4a;          /* raised surface */
+    --ink-600: #2a3a5c;          /* border / divider */
+
+    /* Stone neutrals — warm-leaning grays for text + chrome */
+    --stone-50:  #f1ece1;        /* parchment, primary text */
+    --stone-200: #c8c0ad;        /* secondary text */
+    --stone-400: #8a8270;        /* muted / disabled text */
+    --stone-600: #4a4738;        /* stone surface */
+
+    /* Gold — primary accent, resources, CTA */
+    --gold-500: #d4a64a;         /* main gold */
+    --gold-400: #e8c478;         /* hover / highlight */
+    --gold-700: #8a6420;         /* gold border / pressed */
+
+    /* Moss — secondary positive */
+    --moss-500: #6b8a3a;
+    --moss-400: #8aa852;
+    --moss-700: #3f5520;
+
+    /* Rust — destructive */
+    --rust-500: #b04a2a;
+    --rust-400: #c8623d;
+    --rust-700: #6b2510;
+
+    /* Resource hues */
+    --res-wood:  #a16b3a;
+    --res-stone: #9a9388;
+    --res-food:  #c47a3d;
+    --res-gold:  var(--gold-500);
+
+    /* ——— Type ——— */
+    --font-display: "Cinzel", "Trajan Pro", Georgia, serif;
+    --font-body:    "Inter", -apple-system, system-ui, sans-serif;
+    --font-mono:    "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+    /* ——— Radius & shadow ——— */
+    --r-sm: 4px;
+    --r-md: 8px;
+    --r-lg: 12px;
+
+    --shadow-card: 0 2px 0 #00000055, 0 8px 18px #00000077;
+    --shadow-btn:  0 2px 0 #00000077;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(1200px 600px at 50% -200px, #1d2c4a 0%, transparent 60%),
+      var(--ink-900);
+    color: var(--stone-50);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  .frame {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 28px 18px 80px;
+  }
+
+  /* ——— Page header ——— */
+  .doc-head {
+    border-bottom: 1px dashed var(--ink-600);
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+  }
+  .doc-head .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-500);
+    margin-bottom: 6px;
+  }
+  .doc-head h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 28px;
+    margin: 0 0 4px;
+    letter-spacing: 0.02em;
+  }
+  .doc-head p {
+    color: var(--stone-200);
+    margin: 0;
+    font-size: 13px;
+  }
+
+  /* ——— Section ——— */
+  section {
+    margin-bottom: 40px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .sec-head .num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--stone-400);
+  }
+  .sec-head h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 18px;
+    margin: 0;
+    color: var(--gold-400);
+    letter-spacing: 0.04em;
+  }
+  .sec-head .rule {
+    flex: 1;
+    border-bottom: 1px solid var(--ink-600);
+    transform: translateY(-4px);
+  }
+  .sec-note {
+    color: var(--stone-200);
+    font-size: 13px;
+    margin: -6px 0 14px;
+  }
+
+  /* ——— Swatch grid ——— */
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  @media (min-width: 520px) {
+    .swatches { grid-template-columns: repeat(4, 1fr); }
+  }
+  .sw {
+    border-radius: var(--r-md);
+    overflow: hidden;
+    border: 1px solid var(--ink-600);
+    background: var(--ink-800);
+  }
+  .sw .chip {
+    height: 64px;
+    border-bottom: 1px solid #00000044;
+  }
+  .sw .meta {
+    padding: 8px 10px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  .sw .meta .name { color: var(--stone-50); }
+  .sw .meta .hex { color: var(--stone-400); }
+
+  .palette-group {
+    margin-bottom: 18px;
+  }
+  .palette-group h3 {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--stone-200);
+    margin: 0 0 8px;
+  }
+
+  /* ——— Typography specimens ——— */
+  .type-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--ink-600);
+  }
+  .type-row:last-child { border-bottom: none; }
+  .type-row .label {
+    flex: 0 0 110px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--stone-400);
+    line-height: 1.4;
+  }
+  .type-row .label b {
+    display: block;
+    color: var(--stone-200);
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .type-row .demo { flex: 1; color: var(--stone-50); }
+
+  .t-display-xl { font-family: var(--font-display); font-weight: 700; font-size: 32px; letter-spacing: 0.02em; }
+  .t-display-lg { font-family: var(--font-display); font-weight: 600; font-size: 22px; letter-spacing: 0.04em; }
+  .t-display-md { font-family: var(--font-display); font-weight: 600; font-size: 16px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .t-body-lg    { font-family: var(--font-body); font-size: 16px; }
+  .t-body       { font-family: var(--font-body); font-size: 14px; }
+  .t-caption    { font-family: var(--font-body); font-size: 12px; color: var(--stone-200); }
+  .t-mono       { font-family: var(--font-mono); font-size: 12px; color: var(--gold-500); letter-spacing: 0.08em; }
+
+  /* ——— Buttons ——— */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid transparent;
+    border-radius: var(--r-md);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: var(--shadow-btn);
+    transition: transform 0.06s ease, filter 0.15s ease;
+    user-select: none;
+  }
+  .btn:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 0 #00000077; }
+
+  .btn-primary {
+    background: linear-gradient(180deg, var(--gold-400) 0%, var(--gold-500) 100%);
+    color: #2a1f08;
+    border-color: var(--gold-700);
+  }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
+
+  .btn-secondary {
+    background: linear-gradient(180deg, var(--ink-700) 0%, var(--ink-800) 100%);
+    color: var(--stone-50);
+    border-color: var(--ink-600);
+  }
+  .btn-secondary:hover:not(:disabled) { filter: brightness(1.15); }
+
+  .btn-destructive {
+    background: linear-gradient(180deg, var(--rust-400) 0%, var(--rust-500) 100%);
+    color: #fbe9df;
+    border-color: var(--rust-700);
+  }
+  .btn-destructive:hover:not(:disabled) { filter: brightness(1.08); }
+
+  .btn:disabled,
+  .btn-disabled {
+    background: var(--ink-700);
+    color: var(--stone-400);
+    border-color: var(--ink-600);
+    cursor: not-allowed;
+    box-shadow: none;
+    filter: grayscale(0.4);
+  }
+
+  .btn-sm { min-height: 36px; padding: 0 12px; font-size: 11px; }
+  .btn-block { width: 100%; }
+
+  .btn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  /* ——— Cards (Building) ——— */
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 520px) {
+    .card-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .bcard {
+    background: linear-gradient(180deg, var(--ink-800) 0%, #101a30 100%);
+    border: 1px solid var(--ink-600);
+    border-radius: var(--r-lg);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    box-shadow: var(--shadow-card);
+  }
+  .bcard.locked { opacity: 0.6; }
+
+  .bcard .thumb {
+    height: 96px;
+    border-radius: var(--r-md);
+    background:
+      repeating-linear-gradient(45deg, #2a3a5c 0 6px, #1d2c4a 6px 12px);
+    border: 1px solid var(--ink-600);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--stone-400);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .bcard .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .bcard .title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--stone-50);
+    letter-spacing: 0.03em;
+  }
+  .bcard .lvl {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--gold-500);
+    background: #00000044;
+    padding: 2px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.1em;
+  }
+
+  .bcard .desc {
+    font-size: 12px;
+    color: var(--stone-200);
+    line-height: 1.4;
+    min-height: 32px;
+  }
+
+  .bcard .cost {
+    display: flex;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--ink-600);
+  }
+  .cost-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--stone-50);
+  }
+  .cost-pill .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid #00000055;
+  }
+
+  .bcard .ribbon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 6px;
+    border-radius: 3px;
+  }
+  .ribbon-new    { background: var(--moss-500); color: #0d1404; }
+  .ribbon-locked { background: var(--ink-700); color: var(--stone-400); border: 1px solid var(--ink-600); }
+
+  /* ——— Resource bar ——— */
+  .resource-bar {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    background: linear-gradient(180deg, var(--ink-700) 0%, var(--ink-800) 100%);
+    border: 1px solid var(--ink-600);
+    border-radius: var(--r-md);
+    padding: 6px 4px;
+    box-shadow: var(--shadow-card);
+  }
+  .res {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 4px 6px;
+    border-right: 1px solid #00000044;
+  }
+  .res:last-child { border-right: none; }
+  .res .ico {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1px solid #00000055;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .res .val {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--stone-50);
+    line-height: 1;
+  }
+  .res .val small {
+    font-weight: 400;
+    color: var(--stone-400);
+    font-size: 10px;
+    display: block;
+    margin-top: 2px;
+  }
+  .res.low .val { color: var(--rust-400); }
+
+  /* compact alt */
+  .resource-bar.compact .res { padding: 2px 4px; }
+  .resource-bar.compact .ico { width: 14px; height: 14px; }
+  .resource-bar.compact .val { font-size: 12px; }
+
+  /* ——— Color usage callouts ——— */
+  .usage {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .usage div {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 10px;
+    background: var(--ink-800);
+    border: 1px solid var(--ink-600);
+    border-radius: var(--r-sm);
+    color: var(--stone-200);
+  }
+  .usage .tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  /* footer note */
+  .footnote {
+    margin-top: 40px;
+    padding: 14px;
+    border: 1px dashed var(--ink-600);
+    border-radius: var(--r-md);
+    color: var(--stone-400);
+    font-size: 12px;
+    font-family: var(--font-mono);
+    line-height: 1.6;
+  }
+  .footnote b { color: var(--gold-500); font-weight: 600; }
+
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <header class="doc-head">
+    <div class="eyebrow">TOWNBUILDER · v0.1 · DESIGN SYSTEM</div>
+    <h1>Foundations &amp; Components</h1>
+    <p>Mobile-first (≤ 700px). Tokens and primitives to power the 6 wireframes.</p>
+  </header>
+
+  <!-- 01 — Color -->
+  <section>
+    <div class="sec-head">
+      <span class="num">01</span>
+      <h2>Color</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="sec-note">Dark base of deep midnight blues. Stone neutrals for text and chrome. Gold drives attention; moss confirms; rust warns or destroys.</p>
+
+    <div class="palette-group">
+      <h3>Ink — base &amp; surfaces</h3>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#0c1422"></div><div class="meta"><div class="name">ink-900</div><div class="hex">#0C1422 · page</div></div></div>
+        <div class="sw"><div class="chip" style="background:#14213a"></div><div class="meta"><div class="name">ink-800</div><div class="hex">#14213A · panel</div></div></div>
+        <div class="sw"><div class="chip" style="background:#1d2c4a"></div><div class="meta"><div class="name">ink-700</div><div class="hex">#1D2C4A · raised</div></div></div>
+        <div class="sw"><div class="chip" style="background:#2a3a5c"></div><div class="meta"><div class="name">ink-600</div><div class="hex">#2A3A5C · border</div></div></div>
+      </div>
+    </div>
+
+    <div class="palette-group">
+      <h3>Stone — text &amp; chrome</h3>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#f1ece1"></div><div class="meta"><div class="name">stone-50</div><div class="hex">#F1ECE1 · text</div></div></div>
+        <div class="sw"><div class="chip" style="background:#c8c0ad"></div><div class="meta"><div class="name">stone-200</div><div class="hex">#C8C0AD · sub</div></div></div>
+        <div class="sw"><div class="chip" style="background:#8a8270"></div><div class="meta"><div class="name">stone-400</div><div class="hex">#8A8270 · mute</div></div></div>
+        <div class="sw"><div class="chip" style="background:#4a4738"></div><div class="meta"><div class="name">stone-600</div><div class="hex">#4A4738 · stone</div></div></div>
+      </div>
+    </div>
+
+    <div class="palette-group">
+      <h3>Accents — gold, moss, rust</h3>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#d4a64a"></div><div class="meta"><div class="name">gold-500</div><div class="hex">#D4A64A · CTA</div></div></div>
+        <div class="sw"><div class="chip" style="background:#6b8a3a"></div><div class="meta"><div class="name">moss-500</div><div class="hex">#6B8A3A · ok</div></div></div>
+        <div class="sw"><div class="chip" style="background:#b04a2a"></div><div class="meta"><div class="name">rust-500</div><div class="hex">#B04A2A · destroy</div></div></div>
+        <div class="sw"><div class="chip" style="background:linear-gradient(90deg,#a16b3a 0 25%,#9a9388 25% 50%,#c47a3d 50% 75%,#d4a64a 75% 100%)"></div><div class="meta"><div class="name">resources</div><div class="hex">wood·stone·food·gold</div></div></div>
+      </div>
+    </div>
+
+    <div class="usage" style="margin-top:14px;">
+      <div><span class="tag" style="background:#d4a64a;color:#2a1f08;">GOLD</span> Primary CTAs, the active resource value, level badges, headers</div>
+      <div><span class="tag" style="background:#6b8a3a;color:#0d1404;">MOSS</span> Confirmations, "new" ribbons, available state</div>
+      <div><span class="tag" style="background:#b04a2a;color:#fbe9df;">RUST</span> Destroy / demolish, low-resource warnings, errors</div>
+    </div>
+  </section>
+
+  <!-- 02 — Type -->
+  <section>
+    <div class="sec-head">
+      <span class="num">02</span>
+      <h2>Type</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="sec-note">Cinzel for display (titles, headers, button labels — Roman-inscription feel). Inter for body and UI text (clean at small mobile sizes). JetBrains Mono for numeric values, codes, and labels.</p>
+
+    <div class="type-row">
+      <div class="label"><b>Display XL</b>Cinzel 700<br/>32 / 1.2 / +2%</div>
+      <div class="demo t-display-xl">Ironhold Keep</div>
+    </div>
+    <div class="type-row">
+      <div class="label"><b>Display LG</b>Cinzel 600<br/>22 / 1.2 / +4%</div>
+      <div class="demo t-display-lg">Build Menu</div>
+    </div>
+    <div class="type-row">
+      <div class="label"><b>Display MD</b>Cinzel 600 CAPS<br/>16 / 1.2 / +6%</div>
+      <div class="demo t-display-md">Section Header</div>
+    </div>
+    <div class="type-row">
+      <div class="label"><b>Body LG</b>Inter 400<br/>16 / 1.5</div>
+      <div class="demo t-body-lg">A lumber mill produces wood from nearby forests.</div>
+    </div>
+    <div class="type-row">
+      <div class="label"><b>Body</b>Inter 400<br/>14 / 1.5</div>
+      <div class="demo t-body">Tap a tile to begin construction. Costs are deducted on placement.</div>
+    </div>
+    <div class="type-row">
+      <div class="label"><b>Caption</b>Inter 400<br/>12 / 1.4</div>
+      <div class="demo t-caption">Updated 2 minutes ago</div>
+    </div>
+    <div class="type-row">
+      <div class="label"><b>Mono</b>JetBrains 600<br/>12 / +8%</div>
+      <div class="demo t-mono">LVL 03 · 1,240 / 2,000</div>
+    </div>
+  </section>
+
+  <!-- 03 — Resource Bar -->
+  <section>
+    <div class="sec-head">
+      <span class="num">03</span>
+      <h2>Resource Bar</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="sec-note">Compact horizontal strip. Always-on at top of map/town screens. Order: wood · stone · food · gold. Low-resource state turns value rust-red.</p>
+
+    <!-- Default -->
+    <div class="resource-bar" style="margin-bottom:10px;">
+      <div class="res">
+        <span class="ico" style="background:var(--res-wood)"></span>
+        <span class="val">1,240<small>/ 2k</small></span>
+      </div>
+      <div class="res">
+        <span class="ico" style="background:var(--res-stone)"></span>
+        <span class="val">860<small>/ 2k</small></span>
+      </div>
+      <div class="res low">
+        <span class="ico" style="background:var(--res-food)"></span>
+        <span class="val">120<small>/ 2k</small></span>
+      </div>
+      <div class="res">
+        <span class="ico" style="background:var(--res-gold)"></span>
+        <span class="val">3,210<small>/ 5k</small></span>
+      </div>
+    </div>
+
+    <!-- Compact -->
+    <div class="resource-bar compact">
+      <div class="res">
+        <span class="ico" style="background:var(--res-wood)"></span>
+        <span class="val">1,240</span>
+      </div>
+      <div class="res">
+        <span class="ico" style="background:var(--res-stone)"></span>
+        <span class="val">860</span>
+      </div>
+      <div class="res">
+        <span class="ico" style="background:var(--res-food)"></span>
+        <span class="val">2,400</span>
+      </div>
+      <div class="res">
+        <span class="ico" style="background:var(--res-gold)"></span>
+        <span class="val">3,210</span>
+      </div>
+    </div>
+    <p class="t-caption" style="margin-top:8px;">Variants: <b style="color:var(--stone-50);">default</b> (value + cap) · <b style="color:var(--stone-50);">compact</b> (value only, for nested screens).</p>
+  </section>
+
+  <!-- 04 — Buttons -->
+  <section>
+    <div class="sec-head">
+      <span class="num">04</span>
+      <h2>Buttons</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="sec-note">Min height 44px. Display font for labels. Pressed state nudges 1px down. Use primary sparingly — only one per screen.</p>
+
+    <div class="btn-grid">
+      <button class="btn btn-primary">Build</button>
+      <button class="btn btn-secondary">Cancel</button>
+      <button class="btn btn-destructive">Demolish</button>
+      <button class="btn btn-primary" disabled>Build</button>
+    </div>
+
+    <div class="btn-grid" style="margin-top:10px;">
+      <button class="btn btn-secondary btn-sm">Upgrade</button>
+      <button class="btn btn-secondary btn-sm" disabled>Locked</button>
+    </div>
+
+    <button class="btn btn-primary btn-block" style="margin-top:10px;">Confirm Construction</button>
+
+    <div class="usage" style="margin-top:14px;">
+      <div><span class="tag" style="background:#d4a64a;color:#2a1f08;">PRIMARY</span> Build, upgrade, confirm — one per screen</div>
+      <div><span class="tag" style="background:#1d2c4a;color:#f1ece1;border:1px solid #2a3a5c;">SECONDARY</span> Cancel, back, secondary actions</div>
+      <div><span class="tag" style="background:#b04a2a;color:#fbe9df;">DESTRUCTIVE</span> Demolish, abandon, decline — requires confirmation</div>
+      <div><span class="tag" style="background:#1d2c4a;color:#8a8270;border:1px solid #2a3a5c;">DISABLED</span> Insufficient resources, locked feature, pending</div>
+    </div>
+  </section>
+
+  <!-- 05 — Building Cards -->
+  <section>
+    <div class="sec-head">
+      <span class="num">05</span>
+      <h2>Building Cards</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="sec-note">2-column on mobile when space allows. Thumb · title + level · description · cost pills. Locked state dims the card. Ribbon top-right for status.</p>
+
+    <div class="card-grid">
+
+      <!-- Available -->
+      <div class="bcard">
+        <span class="ribbon ribbon-new">New</span>
+        <div class="thumb">[ LUMBER MILL ]</div>
+        <div class="title-row">
+          <span class="title">Lumber Mill</span>
+          <span class="lvl">LVL 01</span>
+        </div>
+        <p class="desc">Harvests wood from adjacent forest tiles. +12 wood/min.</p>
+        <div class="cost">
+          <span class="cost-pill"><span class="dot" style="background:var(--res-wood)"></span>50</span>
+          <span class="cost-pill"><span class="dot" style="background:var(--res-stone)"></span>20</span>
+          <span class="cost-pill"><span class="dot" style="background:var(--res-gold)"></span>100</span>
+        </div>
+      </div>
+
+      <!-- Locked -->
+      <div class="bcard locked">
+        <span class="ribbon ribbon-locked">Lvl 5</span>
+        <div class="thumb">[ BLACKSMITH ]</div>
+        <div class="title-row">
+          <span class="title">Blacksmith</span>
+          <span class="lvl">—</span>
+        </div>
+        <p class="desc">Forges weapons and tools. Unlocks at Town Hall lvl 5.</p>
+        <div class="cost">
+          <span class="cost-pill"><span class="dot" style="background:var(--res-wood)"></span>—</span>
+          <span class="cost-pill"><span class="dot" style="background:var(--res-stone)"></span>—</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 06 — Spacing / Radius -->
+  <section>
+    <div class="sec-head">
+      <span class="num">06</span>
+      <h2>Spacing &amp; Radius</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="sec-note">4-pt grid. Tight enough for dense game UI; gaps preserved at card edges.</p>
+    <div class="usage">
+      <div><span class="tag" style="background:#1d2c4a;color:#f1ece1;">SPACING</span>4 · 8 · 10 · 12 · 18 · 28 px</div>
+      <div><span class="tag" style="background:#1d2c4a;color:#f1ece1;">RADIUS</span>4 (sm) · 8 (md) · 12 (lg)</div>
+      <div><span class="tag" style="background:#1d2c4a;color:#f1ece1;">SHADOW</span>card: drop + inner-shadow stack · btn: 2px hard bottom</div>
+      <div><span class="tag" style="background:#1d2c4a;color:#f1ece1;">TARGET</span>44 px minimum touch target on all interactive elements</div>
+    </div>
+  </section>
+
+  <div class="footnote">
+    <b>// Next:</b> wireframes for 6 pages. These tokens feed every screen — buttons, cards, and the resource bar should appear identically across them. Treat this doc as the source of truth; flag any deviations during wireframing.
+  </div>
+
+</div>
+</body>
+</html>
