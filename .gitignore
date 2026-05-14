@@ -1,5 +1,26 @@
+# AI workflow — kept local
+CLAUDE.md
+DEVLOG.md
 .claude/
-*.code-workspace
-node_modules/
-.DS_Store
+
+# Environment
+.env
+.env.*
 *.local
+
+# Editor configs
+.vscode/
+.idea/
+*.code-workspace
+*.suo
+*.swp
+
+# Build artifacts
+node_modules/
+dist/
+.cache/
+*.log
+.DS_Store
+
+# Local Docker overrides
+docker-compose.override.yml
